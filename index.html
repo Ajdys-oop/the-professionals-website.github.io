@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Центр Профессионального Обучения</title>
+    <style>
+        /* Стили CSS для красивого оформления */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Шапка сайта */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            padding: 3rem 1rem;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+        }
+
+        /* Основной контейнер */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Карточки с профессиями */
+        .programs-section {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            color: #764ba2;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 0.5rem;
+        }
+
+        .programs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .program-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 1.5rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-left: 4px solid #667eea;
+        }
+
+        .program-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .program-name {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .program-duration {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Секция с курсами повышения квалификации */
+        .advanced-section {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        .advanced-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .advanced-item {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 1.2rem;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .advanced-item span {
+            display: block;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+            opacity: 0.9;
+        }
+
+        /* Секция с разрядами */
+        .levels-section {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        .levels-info {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .professions-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+            margin: 1rem 0;
+        }
+
+        .profession-tag {
+            background: #667eea;
+            color: white;
+            padding: 0.5rem 1.2rem;
+            border-radius: 25px;
+            font-size: 1rem;
+        }
+
+        .duration-badge {
+            background: #28a745;
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            display: inline-block;
+            margin-top: 1rem;
+        }
+
+        /* Подвал */
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        footer p {
+            opacity: 0.9;
+        }
+
+        .contact-btn {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 0.8rem 2rem;
+            border-radius: 25px;
+            text-decoration: none;
+            margin-top: 1rem;
+            transition: background 0.3s ease;
+        }
+
+        .contact-btn:hover {
+            background: #764ba2;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>👨‍🎓 Центр Дополнительного Профессионального Образования</h1>
+        <p>Повысь свою квалификацию и получи востребованную профессию</p>
+    </header>
+
+    <div class="container">
+        <!-- Основные программы обучения -->
+        <section class="programs-section">
+            <h2 class="section-title">📚 Профессиональное обучение</h2>
+            
+            <div class="programs-grid">
+                <!-- Здесь будут перечислены все профессии сроками обучения из вашего списка -->
+                <div class="program-card">
+                    <div class="program-name">👨‍🍳 Повар</div>
+                    <div class="program-duration">1 месяц</div>
+                </div>
+                
+                <div class="program-card">
+                    <div class="program-name">🍰 Кондитер</div>
+                    <div class="program-duration">1 месяц</div>
+                </div>
+                
+                <div class="program-card">
+                    <div class="program-name">👨‍🍳 Повар, кондитер</div>
+                    <div class="program-duration">1 месяц</div>
+                </div>
+                
+                <div class="program-card">
+                    <div class="program-name">🍸 Бармен</div>
+                    <div class="program-duration">1 месяц</div>
+                </div>
+                
+                <div class="program-card">
+                    <div class="program-name">💁 Официант</div>
+                    <div class="program-duration">1 месяц</div>
+                </div>
+                
+                <div class="program-card">
+                    <div class="program-name">🥖 Пекарь</div>
+                    <div class="program-duration">1 месяц</div>
+                </div>
+                
+                <div class="program-card">
+                    <div class="program-name">💻 Пользователь ЭВМ</div>
+                    <div class="program-duration">2 недели</div>
+                </div>
+                
+                <div class="program-card">
+                    <div class="program-name">⚙️ Оператор ЭВМ</div>
+                    <div class="program-duration">2 недели</div>
+                </div>
+                
+                <div class="program-card">
+                    <div class="program-name">📊 1С: Предприятие</div>
+                    <div class="program-duration">1 месяц</div>
+                </div>
+                
+                <div class="program-card">
+                    <div class="program-name">💼 Основы предпринимательства</div>
+                    <div class="program-duration">1 месяц</div>
+                </div>
+                
+                <div class="program-card">
+                    <div class="program-name">🧮 Бухгалтер</div>
+                    <div class="program-duration">1 месяц</div>
+                </div>
+                
+                <div class="program-card">
+                    <div class="program-name">📋 Делопроизводитель</div>
+                    <div class="program-duration">1 месяц</div>
+                </div>
+                
+                <div class="program-card">
+                    <div class="program-name">🤝 Социальный работник</div>
+                    <div class="program-duration">1 месяц</div>
+                </div>
+                
+                <div class="program-card">
+                    <div class="program-name">🎨 Графический дизайн</div>
+                    <div class="program-duration">1 месяц</div>
+                </div>
+                
+                <div class="program-card">
+                    <div class="program-name">🏦 Агент банка</div>
+                    <div class="program-duration">1 месяц</div>
+                </div>
+                
+                <div class="program-card">
+                    <div class="program-name">🛡️ Охранник 4 разряда</div>
+                    <div class="program-duration">1 месяц</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Курсы повышения квалификации -->
+        <section class="advanced-section">
+            <h2 class="section-title">📈 Курсы повышения квалификации</h2>
+            
+            <div class="advanced-list">
+                <div class="advanced-item">
+                    Курсы повышение квалификации
+                    <span>до 1 месяца</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Повышение разрядов -->
+        <section class="levels-section">
+            <h2 class="section-title">📊 Повышение разрядов (4-6 разряды)</h2>
+            
+            <div class="levels-info">
+                <h3>Рабочие профессии:</h3>
+                <div class="professions-list">
+                    <span class="profession-tag">Повар</span>
+                    <span class="profession-tag">Пекарь</span>
+                    <span class="profession-tag">Кондитер</span>
+                    <span class="profession-tag">Официант</span>
+                    <span class="profession-tag">Бармен</span>
+                </div>
+                <p style="margin: 1rem 0; color: #666;">Повышение квалификации с 4-го по 6-й разряд</p>
+                <div class="duration-badge">
+                    Срок обучения: 2 недели
+                </div>
+                <p style="margin-top: 1rem; font-size: 0.9rem; color: #888;">
+                    * Возможно индивидуальное обучение по сокращенной программе
+                </p>
+            </div>
+        </section>
+
+        <!-- Дополнительная информация -->
+        <section style="background: white; border-radius: 15px; padding: 2rem; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+            <h2 class="section-title">📌 Почему выбирают нас</h2>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem;">
+                <div style="text-align: center; padding: 1rem;">
+                    <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">📜</div>
+                    <h3>Государственный диплом</h3>
+                </div>
+                
+                <div style="text-align: center; padding: 1rem;">
+                    <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">👨‍🏫</div>
+                    <h3>Опытные преподаватели</h3>
+                </div>
+                
+                <div style="text-align: center; padding: 1rem;">
+                    <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">💼</div>
+                    <h3>Трудоустройство</h3>
+                </div>
+                
+                <div style="text-align: center; padding: 1rem;">
+                    <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">⏰</div>
+                    <h3>Гибкий график</h3>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>© 2024 Центр Дополнительного Профессионального Образования</p>
+        <p>📞 Телефон: +7 (XXX) XXX-XX-XX | ✉️ Email: info@education.center</p>
+        <p>📍 Адрес: г. Москва, ул. Образования, д. 1</p>
+        <a href="#" class="contact-btn">Записаться на обучение</a>
+    </footer>
+</body>
+</html>
